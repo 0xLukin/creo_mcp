@@ -1,0 +1,6 @@
+{
+  "creo_root": "C:/Program Files/PTC/Creo 12.4.0.0",
+  "creo_parametric_exe": "C:/Program Files/PTC/Creo 12.4.0.0/Parametric/bin/parametric.exe",
+  "protoolkit_root": "C:/Program Files/PTC/Creo 12.4.0.0/Common Files/protoolkit",
+  "default_work_dir": "F:/path/to/your_cad_project"
+}

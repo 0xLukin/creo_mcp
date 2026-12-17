@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "creo-mcp": {
+      "command": "F:/path/to/creo_mcp/.venv/Scripts/creo-mcp.exe",
+      "args": [],
+      "env": {
+        "CREO_ROOT": "C:/Program Files/PTC/Creo 12.4.0.0",
+        "CREO_V2_WORKSPACE": "F:/path/to/your_cad_project",
+        "CREO_MCP_SESSION_ID": "dev"
+      }
+    }
+  }
+}

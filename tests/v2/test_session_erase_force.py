@@ -12,10 +12,9 @@ from pathlib import Path
 
 import pytest
 
-from creo_v2.application.inspect_service import InspectService
 from creo_v2.adapters.workspace.store import LocalWorkspaceStore
+from creo_v2.application.inspect_service import InspectService
 from creo_v2.domain.errors import CreoV2Error, ErrorCode
-
 from tests.v2.fakes import FakeCreoEngine
 
 

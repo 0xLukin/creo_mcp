@@ -1,0 +1,24 @@
+name: 功能建议 (Feature Request)
+description: 提议新的参数化宏、Creo 原生特征支持、DFM 检查规则或逆向工具能力
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 业务痛点与使用场景
+      description: 描述在什么 CAD / 模具 / 逆向场景下需要该能力。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案与接口设计
+      description: 如果您已有设想的 DSL 语法、MCP 参数或 C++ Pro/TOOLKIT API 方案，请在此补充。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案或其他补充
+      description: 现有工具是否能部分绕行？是否涉及特定 Creo 版本或注塑行业标准？

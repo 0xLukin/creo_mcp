@@ -5,17 +5,47 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "creo-mcp"
 dynamic = ["version"]
-description = "Native PTC Creo Parametric MCP engine (C++ Pro/TOOLKIT worker + Python MCP server)"
+description = "Native PTC Creo Parametric 12.x MCP engine for AI-driven parametric CAD, injection-molding DFM audits, and factory delivery"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "0xLukin" }]
-urls = { Homepage = "https://github.com/0xLukin/creo_mcp", Repository = "https://github.com/0xLukin/creo_mcp" }
+keywords = [
+    "creo",
+    "ptc-creo",
+    "cad",
+    "mcp",
+    "model-context-protocol",
+    "pro-toolkit",
+    "dfm",
+    "injection-molding",
+    "reverse-engineering",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "Typing :: Typed",
+]
 dependencies = [
     "mcp>=2.0,<3.0",
     "pydantic>=2.7",
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/0xLukin/creo_mcp"
+Repository = "https://github.com/0xLukin/creo_mcp"
+Documentation = "https://github.com/0xLukin/creo_mcp/tree/main/docs"
+Issues = "https://github.com/0xLukin/creo_mcp/issues"
+Changelog = "https://github.com/0xLukin/creo_mcp/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 re = [
@@ -54,11 +84,10 @@ packages = [
     "creo_v2.adapters.reverse_ext",
     "creo_v2.mcp",
 ]
-py-modules = ["version"]
-package-dir = {"creo_v2" = "src/creo_v2"}
+package-dir = {"" = "src"}
 
 [tool.setuptools.dynamic]
-version = {attr = "version.VERSION"}
+version = {attr = "creo_v2.__version__"}
 
 [tool.ruff]
 target-version = "py311"
@@ -79,7 +108,7 @@ indent-style = "space"
 line-ending = "lf"
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests/v2"]
 
 [tool.mypy]

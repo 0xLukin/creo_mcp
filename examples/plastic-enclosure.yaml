@@ -1,0 +1,91 @@
+# 端到端塑胶薄壁外壳建模 DSL 范例（适用于 creo_model 工具）
+# 演示：绝对精度设置 → 外壳基体拉伸(带正拔模) → 外大圆角 → 开口抽壳 →
+#       自攻螺丝柱(macro:boss) → 穿孔悬臂卡扣(macro:snap_fit) → 止口美工线(macro:lip_groove) → 加强筋网(macro:rib_network)
+
+- op: set_accuracy
+  label: acc_setup
+  accuracy_mm: 0.001
+
+- op: extrude
+  label: shell_body
+  plane: TOP
+  depth_mm: 16.0
+  # Creo 约定：draft_angle < 0 表示沿拉伸方向向内收窄（正向拔模）
+  draft_angle: -1.5
+  profile:
+    type: rect
+    cx: 0.0
+    cy: 0.0
+    w: 42.0
+    h: 28.0
+
+- op: round
+  label: outer_fillet
+  radius_mm: 2.0
+  selector:
+    select: edge
+    where:
+      feature: "@shell_body"
+      role: top
+    cardinality: many
+
+- op: shell
+  label: shell_hollow
+  thickness_mm: 1.4
+  open_faces:
+    - select: face
+      where:
+        feature: "@shell_body"
+        role: bottom
+      cardinality: one
+
+- op: macro:lip_groove
+  label: shell_lip
+  side: lip
+  wall_t_mm: 1.4
+  outer_w_mm: 42.0
+  outer_h_mm: 28.0
+  clearance_mm: 0.08
+  axial_gap_mm: 0.20
+  beauty_groove_mm: 0.25
+
+- op: macro:boss
+  label: boss_fl
+  screw_size: M2.0
+  wall_t_mm: 1.4
+  point: [-14.0, -8.0, 1.4]
+  height_mm: 12.0
+  recess_below_parting_mm: 0.2
+  draft_deg: 0.8
+  inner_draft_deg: 0.5
+  crater_relief: true
+  gussets: 4
+  add_details: true
+  pull_dir: [0, 0, 1]
+
+- op: macro:snap_fit
+  label: snap_left
+  molding_strategy: pass_through_hole
+  wall_t_mm: 1.4
+  point: [-18.5, 0.0, 1.4]
+  beam_len_mm: 8.5
+  beam_t_mm: 1.0
+  beam_w_mm: 3.5
+  tapered: true
+  engagement_mm: 0.6
+  lead_angle_deg: 30.0
+  shutoff_draft_deg: 5.0
+  add_shutoff_draft: true
+
+- op: macro:rib_network
+  label: inner_ribs
+  wall_t_mm: 1.4
+  rib_t_mm: 0.75
+  height_mm: 4.0
+  draft_deg: 0.8
+  root_fillet_mm: 0.3
+  ribs:
+    - start: [-10.0, 0.0]
+      end: [10.0, 0.0]
+    - start: [0.0, -7.0]
+      end: [0.0, 7.0]

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 文档与参考手册 (docs/)
+    url: https://github.com/0xLukin/creo_mcp/tree/main/docs
+    about: 提问前可先查阅架构设计、MCP 工具参考、DSL 手册与原生编译指南

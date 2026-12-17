@@ -1,0 +1,45 @@
+name: 问题反馈 (Bug Report)
+description: 报告 Creo-MCP 的异常行为、建模失败、DFM 误报或编译问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 简明扼要地描述遇到的异常现象与预期结果。
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: 涉及模块
+      options:
+        - Python MCP 服务端 / 工具 (src/creo_v2/mcp)
+        - DSL 编译器 / 预检 / 宏展开 (src/creo_v2/compiler)
+        - DFM 审计 / 热力图 / 交付包 (dfm / export)
+        - 逆向工程扩展 (creo_reverse)
+        - 原生 C++ Pro/TOOLKIT Worker (native/)
+        - 安装 / 编译 / CI 环境
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 运行环境
+      description: 请填写您的系统与软件版本。
+      value: |
+        - OS: Windows 11 x64
+        - Python: 3.12.x
+        - PTC Creo Parametric: 12.4.0.0（离线测试请填 N/A）
+        - Visual Studio Build Tools: 2022（如涉及 C++ 编译）
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤与最小 DSL / Payload
+      description: 请贴出最小可复现的 JSON/YAML 调用参数与完整错误回包（已脱敏）。
+      render: yaml
+    validations:
+      required: true
