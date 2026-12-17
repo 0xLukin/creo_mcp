@@ -1,0 +1,58 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.tmp/
+
+# Local runtime / secrets
+config.json
+client-config.json
+*.log
+*.lock
+jobs/
+session_activity.json
+panel_session_guard.json
+panel_session_guard.tmp
+open_file/
+
+# Native build outputs
+native/constants.inc
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+!tools/*.exe
+
+# CAD / mesh assets (never commit proprietary models)
+*.prt
+*.prt.*
+*.asm
+*.asm.*
+*.gph
+*.stl
+*.step
+*.stp
+*.iges
+*.igs
+*.x_t
+*.x_b
+
+# Archives
+*.zip
+*.sha256
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/

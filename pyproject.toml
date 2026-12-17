@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creo-mcp"
+dynamic = ["version"]
+description = "Native PTC Creo Parametric MCP engine (C++ Pro/TOOLKIT worker + Python MCP server)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "0xLukin" }]
+urls = { Homepage = "https://github.com/0xLukin/creo_mcp", Repository = "https://github.com/0xLukin/creo_mcp" }
+dependencies = [
+    "mcp>=2.0,<3.0",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+re = [
+    "trimesh",
+    "scipy",
+    "pillow",
+    "opencv-python-headless",
+    "numpy",
+]
+media-api = [
+    "openai",
+    "httpx",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "types-PyYAML",
+]
+
+[project.scripts]
+creo-mcp = "creo_v2.__main__:main"
+creo-mcp-v2 = "creo_v2.__main__:main"
+
+[tool.setuptools]
+packages = [
+    "creo_v2",
+    "creo_v2.domain",
+    "creo_v2.compiler",
+    "creo_v2.ports",
+    "creo_v2.application",
+    "creo_v2.adapters",
+    "creo_v2.adapters.native_pipe",
+    "creo_v2.adapters.workspace",
+    "creo_v2.adapters.reverse_ext",
+    "creo_v2.mcp",
+]
+py-modules = ["version"]
+package-dir = {"creo_v2" = "src/creo_v2"}
+
+[tool.setuptools.dynamic]
+version = {attr = "version.VERSION"}
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+force-exclude = true
+extend-exclude = [".tmp", "build", "native/third_party"]
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/*.py" = ["E402"]
+"tests/*.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/v2"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["creo_v2"]
+mypy_path = "src"
